@@ -2,11 +2,13 @@ import RegisterForm from '../components/RegisterForm'
 
 interface RegisterPageProps {
   onNavigate: (page: 'login' | 'register') => void
+  onRegisterSuccess: (username: string) => void
 }
 
-export default function Register({ onNavigate }: RegisterPageProps) {
+export default function Register({ onNavigate, onRegisterSuccess }: RegisterPageProps) {
   function handleSubmit(data: { username: string; email: string; password: string; confirmPassword: string }) {
-    console.log('Register submit', data)
+    // Placeholder: wire to real auth API
+    onRegisterSuccess(data.username)
   }
 
   return (

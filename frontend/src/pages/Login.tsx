@@ -2,11 +2,13 @@ import LoginForm from '../components/LoginForm'
 
 interface LoginPageProps {
   onNavigate: (page: 'login' | 'register') => void
+  onLoginSuccess: (username: string) => void
 }
 
-export default function Login({ onNavigate }: LoginPageProps) {
+export default function Login({ onNavigate, onLoginSuccess }: LoginPageProps) {
   function handleSubmit(data: { username: string; password: string }) {
-    console.log('Login submit', data)
+    // Placeholder: wire to real auth API
+    onLoginSuccess(data.username)
   }
 
   return (
