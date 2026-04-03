@@ -1,3 +1,4 @@
 .dockerignore
 /.github/instructions
+/node_modules
 
