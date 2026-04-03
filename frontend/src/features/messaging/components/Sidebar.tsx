@@ -17,8 +17,8 @@ const statusColor: Record<string, string> = {
 function Avatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' }) {
   const initials = name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase()
   const colors = [
-    'bg-violet-500', 'bg-indigo-500', 'bg-sky-500',
-    'bg-emerald-500', 'bg-rose-500', 'bg-amber-500',
+    'bg-teal-500', 'bg-sky-500', 'bg-emerald-500',
+    'bg-rose-500', 'bg-amber-500', 'bg-indigo-500',
   ]
   const color = colors[name.charCodeAt(0) % colors.length]
   return (
@@ -61,7 +61,7 @@ export default function Sidebar({ conversations, activeId, onSelect }: SidebarPr
             placeholder="Search conversations..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all"
           />
         </div>
       </div>
@@ -81,7 +81,7 @@ export default function Sidebar({ conversations, activeId, onSelect }: SidebarPr
                 className={cn(
                   'w-full flex items-center gap-3 px-4 py-2.5 transition-all duration-150 text-left group',
                   activeId === conv.id
-                    ? 'bg-indigo-50 border-r-2 border-indigo-500'
+                    ? 'bg-teal-50 border-r-2 border-teal-500'
                     : 'hover:bg-slate-50'
                 )}
               >
@@ -96,11 +96,11 @@ export default function Sidebar({ conversations, activeId, onSelect }: SidebarPr
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <span className={cn('text-sm font-medium truncate', activeId === conv.id ? 'text-indigo-700' : 'text-slate-700')}>
+                    <span className={cn('text-sm font-medium truncate', activeId === conv.id ? 'text-teal-700' : 'text-slate-700')}>
                       {user.displayName}
                     </span>
                     {conv.unreadCount > 0 && (
-                      <span className="ml-1 flex-shrink-0 bg-indigo-500 text-white text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center">
+                      <span className="ml-1 flex-shrink-0 bg-teal-500 text-white text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center">
                         {conv.unreadCount}
                       </span>
                     )}
@@ -128,23 +128,23 @@ export default function Sidebar({ conversations, activeId, onSelect }: SidebarPr
                 className={cn(
                   'w-full flex items-center gap-3 px-4 py-2.5 transition-all duration-150 text-left group',
                   activeId === conv.id
-                    ? 'bg-indigo-50 border-r-2 border-indigo-500'
+                    ? 'bg-teal-50 border-r-2 border-teal-500'
                     : 'hover:bg-slate-50'
                 )}
               >
                 <div className="relative flex-shrink-0">
                   <Avatar name={group.name} />
-                  <span className="absolute -bottom-0.5 -right-0.5 bg-violet-500 text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center border border-white">
+                  <span className="absolute -bottom-0.5 -right-0.5 bg-teal-500 text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center border border-white">
                     G
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
-                    <span className={cn('text-sm font-medium truncate', activeId === conv.id ? 'text-indigo-700' : 'text-slate-700')}>
+                    <span className={cn('text-sm font-medium truncate', activeId === conv.id ? 'text-teal-700' : 'text-slate-700')}>
                       {group.name}
                     </span>
                     {conv.unreadCount > 0 && (
-                      <span className="ml-1 flex-shrink-0 bg-violet-500 text-white text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center">
+                      <span className="ml-1 flex-shrink-0 bg-teal-500 text-white text-xs font-semibold rounded-full w-5 h-5 flex items-center justify-center">
                         {conv.unreadCount}
                       </span>
                     )}

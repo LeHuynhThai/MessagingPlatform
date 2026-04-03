@@ -16,7 +16,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-indigo-50/30 to-violet-50/40">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-teal-50/30 to-teal-50/40">
       <Navbar onNavigate={setAuthPage} currentPage={authPage} />
       {authPage === 'login' ? (
         <Login onNavigate={setAuthPage} onLoginSuccess={(username) => setLoggedInUser(username)} />

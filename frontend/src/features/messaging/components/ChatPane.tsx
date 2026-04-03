@@ -48,7 +48,7 @@ export default function ChatPane({ conversation, onSend }: ChatPaneProps) {
   }
 
   const initials = name.split(' ').map((w: string) => w[0]).slice(0, 2).join('').toUpperCase()
-  const avatarColors = ['bg-violet-500', 'bg-indigo-500', 'bg-sky-500', 'bg-emerald-500', 'bg-rose-500', 'bg-amber-500']
+  const avatarColors = ['bg-teal-500', 'bg-sky-500', 'bg-emerald-500', 'bg-rose-500', 'bg-amber-500', 'bg-indigo-500']
   const avatarColor = avatarColors[name.charCodeAt(0) % avatarColors.length]
 
   return (
@@ -68,17 +68,17 @@ export default function ChatPane({ conversation, onSend }: ChatPaneProps) {
           <p className="text-xs text-slate-400">{subtitle}</p>
         </div>
         <div className="flex items-center gap-2">
-          <button className="p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all duration-150">
+          <button className="p-2 rounded-lg text-slate-400 hover:text-teal-600 hover:bg-teal-50 transition-all duration-150">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
           </button>
-          <button className="p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all duration-150">
+          <button className="p-2 rounded-lg text-slate-400 hover:text-teal-600 hover:bg-teal-50 transition-all duration-150">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.069A1 1 0 0121 8.845v6.31a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z" />
             </svg>
           </button>
-          <button className="p-2 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-all duration-150">
+          <button className="p-2 rounded-lg text-slate-400 hover:text-teal-600 hover:bg-teal-50 transition-all duration-150">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
@@ -103,12 +103,12 @@ export default function ChatPane({ conversation, onSend }: ChatPaneProps) {
               className={cn(
                 'max-w-xs lg:max-w-md px-4 py-2.5 rounded-2xl text-sm shadow-sm',
                 msg.isOwn
-                  ? 'bg-gradient-to-br from-indigo-500 to-violet-600 text-white rounded-br-sm'
+                  ? 'bg-teal-600 text-white rounded-br-sm'
                   : 'bg-white text-slate-700 rounded-bl-sm border border-slate-100'
               )}
             >
               <p className="leading-relaxed">{msg.content}</p>
-              <p className={cn('text-[10px] mt-1', msg.isOwn ? 'text-indigo-200' : 'text-slate-400')}>
+              <p className={cn('text-[10px] mt-1', msg.isOwn ? 'text-teal-200' : 'text-slate-400')}>
                 {msg.timestamp}
               </p>
             </div>
@@ -119,7 +119,7 @@ export default function ChatPane({ conversation, onSend }: ChatPaneProps) {
 
       {/* Input */}
       <form onSubmit={handleSubmit} className="px-4 py-4 border-t border-slate-100 bg-white">
-        <div className="flex items-end gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-transparent transition-all">
+        <div className="flex items-end gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2 focus-within:ring-2 focus-within:ring-teal-500 focus-within:border-transparent transition-all">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -131,7 +131,7 @@ export default function ChatPane({ conversation, onSend }: ChatPaneProps) {
           <button
             type="submit"
             disabled={!input.trim()}
-            className="flex-shrink-0 w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-sm hover:shadow-indigo-200 hover:shadow-md transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed mb-0.5"
+            className="flex-shrink-0 w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white shadow-sm hover:shadow-teal-200 hover:shadow-md transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed mb-0.5"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
