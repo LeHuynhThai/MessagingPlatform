@@ -119,9 +119,6 @@ BEGIN
         CreatedAt DATETIME2(3) NOT NULL CONSTRAINT DF_Groups_CreatedAt DEFAULT SYSUTCDATETIME()
     );
 
-    ALTER TABLE messaging.Groups
-        ADD CONSTRAINT FK_Groups_CreatedBy FOREIGN KEY (CreatedBy) REFERENCES messaging.Users(Id) ON DELETE NO ACTION;
-
     CREATE INDEX IX_Groups_CreatedAt ON messaging.Groups(CreatedAt);
 END
 
