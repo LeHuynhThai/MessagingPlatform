@@ -1,8 +1,17 @@
+using backend.Infrastructure.Persistence;
+using backend.Infrastructure.Repositories;
+using backend.Application.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+// Register DB factory and repositories (Dapper + SqlClient)
+builder.Services.AddSingleton<IDbConnectionFactory>(sp =>
+    new SqlConnectionFactory(sp.GetRequiredService<IConfiguration>().GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Missing DefaultConnection")));
+builder.Services.AddTransient<IUserRepository, UserRepository>();
 
 var app = builder.Build();
 
