@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useAuth } from '@/hooks/useAuth'
 import Navbar from './components/Navbar'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -9,20 +10,21 @@ type AuthPage = 'login' | 'register'
 
 export default function App() {
   const [authPage, setAuthPage] = useState<AuthPage>('login')
-  const [loggedInUser, setLoggedInUser] = useState<string | null>(null)
+  const { user, logout } = useAuth()
 
-  if (loggedInUser) {
-    return <HomePage username={loggedInUser} onLogout={() => setLoggedInUser(null)} />
+  if (user) {
+    return <HomePage username={user.displayName ?? user.username} onLogout={logout} />
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-slate-50 via-teal-50/30 to-teal-50/40">
       <Navbar onNavigate={setAuthPage} currentPage={authPage} />
       {authPage === 'login' ? (
-        <Login onNavigate={setAuthPage} onLoginSuccess={(username) => setLoggedInUser(username)} />
+        <Login onNavigate={setAuthPage} />
       ) : (
-        <Register onNavigate={setAuthPage} onRegisterSuccess={(username) => setLoggedInUser(username)} />
+        <Register onNavigate={setAuthPage} />
       )}
     </div>
   )
 }
+

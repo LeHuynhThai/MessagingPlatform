@@ -3,9 +3,11 @@ import React, { useState } from 'react'
 interface LoginFormProps {
   onSubmit?: (data: { username: string; password: string }) => void
   onNavigateRegister?: () => void
+  error?: string | null
+  isLoading?: boolean
 }
 
-export default function LoginForm({ onSubmit, onNavigateRegister }: LoginFormProps) {
+export default function LoginForm({ onSubmit, onNavigateRegister, error, isLoading }: LoginFormProps) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
 
@@ -28,6 +30,9 @@ export default function LoginForm({ onSubmit, onNavigateRegister }: LoginFormPro
         </div>
 
         <form onSubmit={handleSubmit} aria-label="login form" className="space-y-5">
+          {error && (
+            <p className="text-red-500 text-sm text-center" role="alert">{error}</p>
+          )}
           <div>
             <label htmlFor="username" className="block text-sm font-medium text-slate-700 mb-1.5">
               Username
@@ -64,9 +69,10 @@ export default function LoginForm({ onSubmit, onNavigateRegister }: LoginFormPro
 
           <button
             type="submit"
-            className="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-500 text-white font-semibold rounded-lg shadow-md shadow-teal-200 hover:shadow-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all duration-200 mt-2"
+            disabled={isLoading}
+            className="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-500 disabled:bg-teal-400 disabled:cursor-not-allowed text-white font-semibold rounded-lg shadow-md shadow-teal-200 hover:shadow-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all duration-200 mt-2"
           >
-            Login
+            {isLoading ? 'Signing in…' : 'Login'}
           </button>
         </form>
 

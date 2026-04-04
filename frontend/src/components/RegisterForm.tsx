@@ -3,9 +3,11 @@ import React, { useState } from 'react'
 interface RegisterFormProps {
   onSubmit?: (data: { username: string; email: string; password: string; confirmPassword: string }) => void
   onNavigateLogin?: () => void
+  error?: string | null
+  isLoading?: boolean
 }
 
-export default function RegisterForm({ onSubmit, onNavigateLogin }: RegisterFormProps) {
+export default function RegisterForm({ onSubmit, onNavigateLogin, error, isLoading }: RegisterFormProps) {
   const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -36,6 +38,9 @@ export default function RegisterForm({ onSubmit, onNavigateLogin }: RegisterForm
         </div>
 
         <form onSubmit={handleSubmit} aria-label="register form" className="space-y-5">
+          {error && (
+            <p className="text-red-500 text-sm text-center" role="alert">{error}</p>
+          )}
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label htmlFor="reg-username" className="block text-sm font-medium text-slate-700 mb-1.5">
@@ -116,9 +121,10 @@ export default function RegisterForm({ onSubmit, onNavigateLogin }: RegisterForm
 
           <button
             type="submit"
-            className="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-500 text-white font-semibold rounded-lg shadow-md shadow-teal-200 hover:shadow-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all duration-200 mt-2"
+            disabled={isLoading}
+            className="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-500 disabled:bg-teal-400 disabled:cursor-not-allowed text-white font-semibold rounded-lg shadow-md shadow-teal-200 hover:shadow-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-all duration-200 mt-2"
           >
-            Register
+            {isLoading ? 'Creating account…' : 'Register'}
           </button>
         </form>
 

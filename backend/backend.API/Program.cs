@@ -10,6 +10,23 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
 // -------------------------------------------------------
+// CORS — allow Vite dev server and production origin
+// -------------------------------------------------------
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins")
+    .Get<string[]>() ?? ["http://localhost:5173"];
+
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins(allowedOrigins)
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
+// -------------------------------------------------------
 // OpenAPI / Swagger
 // -------------------------------------------------------
 builder.Services.AddOpenApi();
@@ -75,6 +92,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// CORS must be before Authentication/Authorization
+app.UseCors();
 
 // Authentication/Authorization phải đặt trước MapControllers
 app.UseAuthentication();
