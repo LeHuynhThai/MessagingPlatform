@@ -2,7 +2,7 @@ import axios from 'axios'
 
 // Axios instance — base URL configured via VITE_API_BASE_URL env variable
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:5202',
+  baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:7064',
 })
 
 // Attach Bearer token from localStorage on every outgoing request

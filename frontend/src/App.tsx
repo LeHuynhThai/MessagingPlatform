@@ -4,7 +4,6 @@ import Navbar from './components/Navbar'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import HomePage from './pages/Home'
-import './App.css'
 
 type AuthPage = 'login' | 'register'
 
