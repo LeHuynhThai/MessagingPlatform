@@ -1,56 +1,20 @@
--- create_tables.sql
--- Purpose: Create the `messaging` schema and the core tables for the
--- messaging application (Users and Messages). This file is safe to run
--- idempotently: it checks for the existence of schema/tables before
--- creating them.
---
--- Usage (dev):
---   sqlcmd -S localhost,1433 -U sa -P "Your_password123" -i create_tables.sql
---
--- For production: include this script in your migration pipeline (DbUp/Flyway).
- 
--- ====================================================================
--- 0) Ensure target database exists and switch to it
---    Rationale: Create the database if missing and make sure subsequent
---    statements run in the correct database context.
--- ====================================================================
--- Create database if it does not already exist
 IF DB_ID('Messaging') IS NULL
 BEGIN
-    PRINT 'Creating database Messaging';
     CREATE DATABASE [Messaging];
 END
 
--- Switch context to the Messaging database
 USE [Messaging];
 
-SET XACT_ABORT ON; -- ensure the transaction is rolled back on error
+SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 
--- ====================================================================
--- 1) Create schema 'messaging' if it does not exist
---    Rationale: Keep application objects isolated in their own schema.
--- ====================================================================
 IF NOT EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'messaging')
 BEGIN
-    PRINT 'Creating schema messaging';
     EXEC('CREATE SCHEMA messaging');
 END
 
--- ====================================================================
--- 2) Create table: messaging.Users
---    Columns:
---      - Id: surrogate primary key (INT IDENTITY)
---      - Username: login name (unique)
---      - Email: optional, indexed/unique (NULL allowed)
---      - PasswordHash: store salted+hashed password (use bcrypt)
---      - DisplayName: optional friendly name
---      - CreatedAt: UTC timestamp defaulted at insert
---    Rationale: keep user identity minimal and index CreatedAt for audits
--- ====================================================================
 IF OBJECT_ID('messaging.Users', 'U') IS NULL
 BEGIN
-    PRINT 'Creating table messaging.Users';
     CREATE TABLE messaging.Users
     (
         Id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
@@ -67,19 +31,8 @@ BEGIN
     CREATE INDEX IX_Users_CreatedAt ON messaging.Users(CreatedAt);
 END
 
--- ====================================================================
--- 3) Create table: messaging.Messages
---    Columns:
---      - Id: big identity for large volumes
---      - SenderId / ReceiverId: FK to Users.Id
---      - Content: message body (use NVARCHAR(MAX) for text + JSON)
---      - IsRead: simple flag
---      - CreatedAt: UTC timestamp default
---    Rationale: optimize for querying recent messages by sender/receiver
--- ====================================================================
 IF OBJECT_ID('messaging.Messages', 'U') IS NULL
 BEGIN
-    PRINT 'Creating table messaging.Messages';
     CREATE TABLE messaging.Messages
     (
         Id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
@@ -102,16 +55,8 @@ BEGIN
     CREATE INDEX IX_Messages_ReceiverId_CreatedAt ON messaging.Messages(ReceiverId, CreatedAt);
 END
 
--- ====================================================================
--- 4) Create group-related tables
---    Tables: Groups, GroupMembers, GroupMessages, GroupMessageReads
---    Purpose: support multi-user group chats with membership, messages,
---             and per-message read receipts.
--- ====================================================================
-
 IF OBJECT_ID('messaging.Groups', 'U') IS NULL
 BEGIN
-    PRINT 'Creating table messaging.Groups';
     CREATE TABLE messaging.Groups
     (
         Id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
@@ -124,7 +69,6 @@ END
 
 IF OBJECT_ID('messaging.GroupMembers', 'U') IS NULL
 BEGIN
-    PRINT 'Creating table messaging.GroupMembers';
     CREATE TABLE messaging.GroupMembers
     (
         Id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
@@ -144,7 +88,6 @@ END
 
 IF OBJECT_ID('messaging.GroupMessages', 'U') IS NULL
 BEGIN
-    PRINT 'Creating table messaging.GroupMessages';
     CREATE TABLE messaging.GroupMessages
     (
         Id BIGINT IDENTITY(1,1) NOT NULL PRIMARY KEY,
@@ -171,7 +114,6 @@ END
 
 IF OBJECT_ID('messaging.GroupMessageReads', 'U') IS NULL
 BEGIN
-    PRINT 'Creating table messaging.GroupMessageReads';
     CREATE TABLE messaging.GroupMessageReads
     (
         GroupMessageId BIGINT NOT NULL,
@@ -190,5 +132,3 @@ BEGIN
 END
 
 COMMIT;
-
--- End of create_tables.sql
